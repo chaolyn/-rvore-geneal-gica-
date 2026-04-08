@@ -1,0 +1,212 @@
+/* =========================================
+   VARIÁVEIS GLOBAIS
+========================================= */
+:root {
+    --cor-fundo: #f0f4f8;
+    --cor-texto: #1a202c;
+    --cor-linha: #718096;
+    --espessura-linha: 2px;
+    --cor-caixa-bg: #ffffff;
+    --cor-caixa-borda: #cbd5e0;
+    --cor-destaque-bg: #ebf8ff;
+    --cor-destaque-borda: #3182ce;
+    --fonte-principal: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+/* =========================================
+   RESET E CONFIGURAÇÕES BASE
+========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fonte-principal);
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+.cabecalho-impressao {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.cabecalho-impressao h1 {
+    font-size: 28px;
+    color: #2d3748;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.cabecalho-impressao p {
+    font-size: 14px;
+    color: #4a5568;
+    margin-top: 5px;
+}
+
+/* =========================================
+   ESTRUTURA DA ÁRVORE (LÓGICA DAS LINHAS)
+========================================= */
+.container-arvore {
+    display: flex;
+    justify-content: center;
+    overflow-x: auto; /* Permite rolar na tela se ficar muito grande */
+    padding-bottom: 20px;
+}
+
+.arvore ul {
+    padding-top: 20px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    list-style-type: none;
+}
+
+.arvore li {
+    float: left;
+    text-align: center;
+    position: relative;
+    padding: 20px 10px 0 10px;
+}
+
+/* Desenho das linhas horizontais superiores */
+.arvore li::before, .arvore li::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 50%;
+    border-top: var(--espessura-linha) solid var(--cor-linha);
+    width: 50%;
+    height: 20px;
+}
+
+.arvore li::after {
+    right: auto;
+    left: 50%;
+    border-left: var(--espessura-linha) solid var(--cor-linha);
+}
+
+/* Remove as linhas de itens únicos e das pontas */
+.arvore li:only-child::after, .arvore li:only-child::before {
+    display: none;
+}
+
+.arvore li:only-child {
+    padding-top: 0;
+}
+
+.arvore li:first-child::before, .arvore li:last-child::after {
+    border: 0 none;
+}
+
+/* Curvas nas extremidades */
+.arvore li:last-child::before {
+    border-right: var(--espessura-linha) solid var(--cor-linha);
+    border-radius: 0 6px 0 0;
+}
+
+.arvore li:first-child::after {
+    border-radius: 6px 0 0 0;
+}
+
+/* Linha vertical que desce do nó pai */
+.arvore ul ul::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    border-left: var(--espessura-linha) solid var(--cor-linha);
+    width: 0;
+    height: 20px;
+    transform: translateX(-50%);
+}
+
+/* =========================================
+   ESTILO DOS NÓS (CARTÕES DE PESSOAS)
+========================================= */
+.no-membro {
+    display: inline-block;
+    background-color: var(--cor-caixa-bg);
+    border: 1px solid var(--cor-caixa-borda);
+    padding: 12px 24px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    min-width: 140px;
+    transition: transform 0.2s ease;
+    /* Evita que o cartão seja cortado ao meio na impressão */
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+.no-membro .nome {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--cor-texto);
+    display: block;
+}
+
+/* Container para casais */
+.casal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.linha-casamento {
+    width: 80%;
+    border: 0;
+    border-top: 1px dashed var(--cor-caixa-borda);
+}
+
+/* Classes Modificadoras para destaque */
+.no-membro.destaque {
+    border-color: var(--cor-linha);
+    border-width: 2px;
+}
+
+.no-membro.principal {
+    background-color: var(--cor-destaque-bg);
+    border-color: var(--cor-destaque-borda);
+    border-width: 2px;
+}
+
+/* =========================================
+   REGRAS DE IMPRESSÃO PROFISSIONAL (A4)
+========================================= */
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 1.5cm; /* Margem segura para impressoras padrão */
+    }
+
+    body {
+        background-color: #ffffff; /* Força fundo branco para economizar tinta */
+        padding: 0;
+        align-items: flex-start; /* Alinha ao topo na folha */
+        -webkit-print-color-adjust: exact; /* Força renderização de cores de fundo nas caixas */
+        print-color-adjust: exact;
+    }
+
+    .container-arvore {
+        overflow: visible; /* Garante que nada fique oculto na impressão */
+        /* Ajuste a escala abaixo (ex: 0.85) se a árvore ficar grande demais para a folha */
+        transform: scale(0.95);
+        transform-origin: top center;
+    }
+
+    .no-membro {
+        box-shadow: none; /* Remove sombras para impressão mais nítida */
+        border-color: #999; /* Escurece um pouco a borda para garantir contraste na tinta preta */
+    }
+}

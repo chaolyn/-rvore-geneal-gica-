@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Árvore Genealógica Profissional</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="cabecalho-impressao">
+        <h1>Família [Sobrenome da Família]</h1>
+        <p>História e Origens</p>
+    </header>
+
+    <main class="container-arvore">
+        <ul class="arvore">
+            <li>
+                <div class="no-membro">
+                    <div class="casal">
+                        <span class="nome">Avô Paterno</span>
+                        <hr class="linha-casamento">
+                        <span class="nome">Avó Paterna</span>
+                    </div>
+                </div>
+                
+                <ul>
+                    <li>
+                        <div class="no-membro">
+                            <span class="nome">Tio Mais Velho</span>
+                        </div>
+                        <ul>
+                            <li>
+                                <div class="no-membro"><span class="nome">Primo 1</span></div>
+                            </li>
+                            <li>
+                                <div class="no-membro"><span class="nome">Primo 2</span></div>
+                            </li>
+                        </ul>
+                    </li>
+                    
+                    <li>
+                        <div class="no-membro destaque">
+                            <div class="casal">
+                                <span class="nome">Seu Pai</span>
+                                <hr class="linha-casamento">
+                                <span class="nome">Sua Mãe</span>
+                            </div>
+                        </div>
+                        
+                        <ul>
+                            <li>
+                                <div class="no-membro"><span class="nome">Irmão Mais Velho</span></div>
+                            </li>
+                            <li>
+                                <div class="no-membro principal"><span class="nome">Você</span></div>
+                            </li>
+                            <li>
+                                <div class="no-membro"><span class="nome">Irmã Mais Nova</span></div>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </main>
+
+</body>
+</html>
