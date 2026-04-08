@@ -1,21 +1,15 @@
-/* =========================================
-   VARIÁVEIS GLOBAIS
-========================================= */
+/* Variáveis de cores para facilitar manutenção */
 :root {
-    --cor-fundo: #f0f4f8;
-    --cor-texto: #1a202c;
-    --cor-linha: #718096;
-    --espessura-linha: 2px;
-    --cor-caixa-bg: #ffffff;
-    --cor-caixa-borda: #cbd5e0;
-    --cor-destaque-bg: #ebf8ff;
-    --cor-destaque-borda: #3182ce;
-    --fonte-principal: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --bg-color: #f4f4f9;
+    --line-color: #555555;
+    --paternal-bg: #e3f2fd;
+    --paternal-border: #1e88e5;
+    --maternal-bg: #fce4ec;
+    --maternal-border: #d81b60;
+    --root-bg: #e8f5e9;
+    --root-border: #43a047;
 }
 
-/* =========================================
-   RESET E CONFIGURAÇÕES BASE
-========================================= */
 * {
     margin: 0;
     padding: 0;
@@ -23,190 +17,165 @@
 }
 
 body {
-    font-family: var(--fonte-principal);
-    background-color: var(--cor-fundo);
-    color: var(--cor-texto);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-height: 100vh;
-    padding: 40px 20px;
-}
-
-/* =========================================
-   CABEÇALHO
-========================================= */
-.cabecalho-impressao {
-    text-align: center;
-    margin-bottom: 50px;
-}
-
-.cabecalho-impressao h1 {
-    font-size: 28px;
-    color: #2d3748;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-}
-
-.cabecalho-impressao p {
-    font-size: 14px;
-    color: #4a5568;
-    margin-top: 5px;
-}
-
-/* =========================================
-   ESTRUTURA DA ÁRVORE (LÓGICA DAS LINHAS)
-========================================= */
-.container-arvore {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
     display: flex;
     justify-content: center;
-    overflow-x: auto; /* Permite rolar na tela se ficar muito grande */
+    padding: 20px;
+}
+
+/* Configuração do container para simular folha A4 na tela */
+.page-a4 {
+    width: 297mm; /* Largura A4 Paisagem */
+    min-height: 210mm; /* Altura A4 Paisagem */
+    background: white;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    padding: 20px;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+}
+
+.header-impressao {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.tree-container {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; /* Alinha a base da árvore na parte inferior */
     padding-bottom: 20px;
 }
 
-.arvore ul {
+/* ==============================================================
+   LÓGICA DA ÁRVORE GENEALÓGICA (Invertida com Transform)
+   ============================================================== */
+.tree {
+    transform: rotate(180deg); /* Inverte toda a estrutura para crescer para cima */
+    transform-origin: center;
+}
+
+.tree ul {
     padding-top: 20px;
     position: relative;
     display: flex;
     justify-content: center;
-    list-style-type: none;
 }
 
-.arvore li {
-    float: left;
+.tree li {
     text-align: center;
+    list-style-type: none;
     position: relative;
-    padding: 20px 10px 0 10px;
+    padding: 20px 5px 0 5px;
 }
 
-/* Desenho das linhas horizontais superiores */
-.arvore li::before, .arvore li::after {
+/* Desenhando as linhas horizontais de conexão */
+.tree li::before, .tree li::after {
     content: '';
-    position: absolute;
-    top: 0;
+    position: absolute; 
+    top: 0; 
     right: 50%;
-    border-top: var(--espessura-linha) solid var(--cor-linha);
-    width: 50%;
+    border-top: 2px solid var(--line-color);
+    width: 50%; 
     height: 20px;
 }
-
-.arvore li::after {
-    right: auto;
+.tree li::after {
+    right: auto; 
     left: 50%;
-    border-left: var(--espessura-linha) solid var(--cor-linha);
+    border-left: 2px solid var(--line-color);
 }
 
-/* Remove as linhas de itens únicos e das pontas */
-.arvore li:only-child::after, .arvore li:only-child::before {
+/* Removendo linhas onde não há irmãos */
+.tree li:only-child::after, .tree li:only-child::before {
     display: none;
 }
-
-.arvore li:only-child {
+.tree li:only-child {
     padding-top: 0;
 }
 
-.arvore li:first-child::before, .arvore li:last-child::after {
+/* Arredondando os cantos das linhas e removendo sobras */
+.tree li:first-child::before, .tree li:last-child::after {
     border: 0 none;
 }
-
-/* Curvas nas extremidades */
-.arvore li:last-child::before {
-    border-right: var(--espessura-linha) solid var(--cor-linha);
-    border-radius: 0 6px 0 0;
+.tree li:last-child::before {
+    border-right: 2px solid var(--line-color);
+    border-radius: 0 5px 0 0;
+}
+.tree li:first-child::after {
+    border-radius: 5px 0 0 0;
 }
 
-.arvore li:first-child::after {
-    border-radius: 6px 0 0 0;
-}
-
-/* Linha vertical que desce do nó pai */
-.arvore ul ul::before {
+/* Desenhando as linhas verticais que descem para os filhos */
+.tree ul ul::before {
     content: '';
-    position: absolute;
-    top: 0;
+    position: absolute; 
+    top: 0; 
     left: 50%;
-    border-left: var(--espessura-linha) solid var(--cor-linha);
-    width: 0;
+    border-left: 2px solid var(--line-color);
+    width: 0; 
     height: 20px;
-    transform: translateX(-50%);
 }
 
-/* =========================================
-   ESTILO DOS NÓS (CARTÕES DE PESSOAS)
-========================================= */
-.no-membro {
+/* ==============================================================
+   ESTILO DOS CARTÕES (Nomes)
+   ============================================================== */
+.person {
+    /* Como o container pai girou 180, giramos o cartão mais 180 para o texto ficar legível */
+    transform: rotate(180deg);
+    border: 2px solid #ccc;
+    padding: 10px;
+    font-size: 13px;
     display: inline-block;
-    background-color: var(--cor-caixa-bg);
-    border: 1px solid var(--cor-caixa-borda);
-    padding: 12px 24px;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-    min-width: 140px;
-    transition: transform 0.2s ease;
-    /* Evita que o cartão seja cortado ao meio na impressão */
-    page-break-inside: avoid;
-    break-inside: avoid;
+    border-radius: 6px;
+    min-width: 100px;
+    background-color: white;
+    /* A sombra é invertida no eixo Y (-4px) porque o elemento sofreu rotação */
+    box-shadow: 0 -4px 6px rgba(0,0,0,0.1); 
+    transition: all 0.2s;
 }
 
-.no-membro .nome {
-    font-weight: 600;
+/* Definição visual por lado da família */
+.paternal {
+    background-color: var(--paternal-bg);
+    border-color: var(--paternal-border);
+}
+
+.maternal {
+    background-color: var(--maternal-bg);
+    border-color: var(--maternal-border);
+}
+
+.root-node {
+    background-color: var(--root-bg);
+    border-color: var(--root-border);
     font-size: 14px;
-    color: var(--cor-texto);
-    display: block;
+    padding: 12px 20px;
 }
 
-/* Container para casais */
-.casal {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-}
-
-.linha-casamento {
-    width: 80%;
-    border: 0;
-    border-top: 1px dashed var(--cor-caixa-borda);
-}
-
-/* Classes Modificadoras para destaque */
-.no-membro.destaque {
-    border-color: var(--cor-linha);
-    border-width: 2px;
-}
-
-.no-membro.principal {
-    background-color: var(--cor-destaque-bg);
-    border-color: var(--cor-destaque-borda);
-    border-width: 2px;
-}
-
-/* =========================================
-   REGRAS DE IMPRESSÃO PROFISSIONAL (A4)
-========================================= */
+/* ==============================================================
+   CONFIGURAÇÕES EXCLUSIVAS PARA IMPRESSÃO
+   ============================================================== */
 @media print {
     @page {
-        size: A4 landscape;
-        margin: 1.5cm; /* Margem segura para impressoras padrão */
+        size: A4 landscape; /* Força folha A4 na horizontal */
+        margin: 10mm;
     }
-
     body {
-        background-color: #ffffff; /* Força fundo branco para economizar tinta */
+        background-color: white;
         padding: 0;
-        align-items: flex-start; /* Alinha ao topo na folha */
-        -webkit-print-color-adjust: exact; /* Força renderização de cores de fundo nas caixas */
-        print-color-adjust: exact;
     }
-
-    .container-arvore {
-        overflow: visible; /* Garante que nada fique oculto na impressão */
-        /* Ajuste a escala abaixo (ex: 0.85) se a árvore ficar grande demais para a folha */
-        transform: scale(0.95);
-        transform-origin: top center;
+    .page-a4 {
+        box-shadow: none;
+        width: 100%;
+        height: 100%;
+        padding: 0;
     }
-
-    .no-membro {
-        box-shadow: none; /* Remove sombras para impressão mais nítida */
-        border-color: #999; /* Escurece um pouco a borda para garantir contraste na tinta preta */
+    /* Força as cores de fundo aparecerem na impressão (Chrome/Edge/Safari) */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
     }
 }
