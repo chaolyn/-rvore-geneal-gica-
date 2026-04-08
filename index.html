@@ -2,73 +2,88 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Árvore Genealógica Profissional</title>
+    <title>Professional Genealogy System v2.0</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="page-a4">
-        <header>
-            <h1>Genealogia da Família</h1>
+    <div class="a4-landscape">
+        
+        <header class="tree-header">
+            <div class="project-info">
+                <h1>SISTEMA DE MAPEAMENTO GENEALÓGICO</h1>
+                <p>Documentação de Linhagem e Consanguinidade</p>
+            </div>
+            <div class="status-badge">REVISÃO: 2026.04</div>
         </header>
 
-        <div class="tree">
-            <ul>
-                <li>
-                    <div class="person root-node">Wendell & Irmão</div>
-                    
-                    <ul>
-                        <li>
-                            <div class="person paternal">Pai</div>
-                            <ul>
-                                <li>
-                                    <div class="person paternal sibling">Tio Paterno</div>
-                                    <ul>
-                                        <li><div class="person paternal cousin">Primo (Paterno)</div></li>
-                                    </ul>
-                                </li>
-                                <li>
-                                    <div class="person paternal ancestor">Avô Paterno</div>
-                                    <ul>
-                                        <li><div class="person paternal">Bisavô</div></li>
-                                        <li><div class="person paternal">Bisavó</div></li>
-                                    </ul>
-                                </li>
-                                <li>
-                                    <div class="person paternal ancestor">Avó Paterna</div>
-                                </li>
-                                <li>
-                                    <div class="person paternal sibling">Tia Paterna</div>
-                                </li>
-                            </ul>
-                        </li>
+        <main class="tree-engine">
+            <div class="tree">
+                <ul>
+                    <li>
+                        <div class="node node-root">
+                            <span class="tag">Geração I</span>
+                            <div class="name">Wendell & Irmão</div>
+                        </div>
 
-                        <li>
-                            <div class="person maternal">Mãe</div>
-                            <ul>
-                                <li>
-                                    <div class="person maternal sibling">Tia Materna</div>
-                                    <ul>
-                                        <li><div class="person maternal cousin">Primo (Materno)</div></li>
-                                        <li><div class="person maternal cousin">Prima (Materna)</div></li>
-                                    </ul>
-                                </li>
-                                <li>
-                                    <div class="person maternal ancestor">Avô Materno</div>
-                                    <ul>
-                                        <li><div class="person maternal">Bisavô</div></li>
-                                        <li><div class="person maternal">Bisavó</div></li>
-                                    </ul>
-                                </li>
-                                <li>
-                                    <div class="person maternal ancestor">Avó Materna</div>
-                                </li>
-                            </ul>
-                        </li>
-                    </ul>
-                </li>
-            </ul>
-        </div>
+                        <ul>
+                            <li class="branch-paternal">
+                                <div class="node node-parent">
+                                    <span class="tag">Pai</span>
+                                    <div class="name">Nome do Pai</div>
+                                </div>
+                                <ul>
+                                    <li class="collateral">
+                                        <div class="node node-uncle">Tio Paterno</div>
+                                        <ul>
+                                            <li><div class="node node-cousin">Primo A</div></li>
+                                        </ul>
+                                    </li>
+                                    <li class="direct">
+                                        <div class="node node-ancestor">Avô Paterno</div>
+                                        <ul>
+                                            <li><div class="node node-deep">Bisavô</div></li>
+                                            <li><div class="node node-deep">Bisavó</div></li>
+                                        </ul>
+                                    </li>
+                                    <li class="direct">
+                                        <div class="node node-ancestor">Avó Paterna</div>
+                                    </li>
+                                </ul>
+                            </li>
+
+                            <li class="branch-maternal">
+                                <div class="node node-parent">
+                                    <span class="tag">Mãe</span>
+                                    <div class="name">Nome da Mãe</div>
+                                </div>
+                                <ul>
+                                    <li class="direct">
+                                        <div class="node node-ancestor">Avô Materno</div>
+                                        <ul>
+                                            <li><div class="node node-deep">Bisavô</div></li>
+                                            <li><div class="node node-deep">Bisavó</div></li>
+                                        </ul>
+                                    </li>
+                                    <li class="collateral">
+                                        <div class="node node-uncle">Tia Materna</div>
+                                        <ul>
+                                            <li><div class="node node-cousin">Primo B</div></li>
+                                            <li><div class="node node-cousin">Prima C</div></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </main>
+
+        <footer class="tree-footer">
+            <span>&copy; 2026 Engine de Visualização de Dados Familiares</span>
+            <span>Prudentópolis, PR - Brasil</span>
+        </footer>
     </div>
 
 </body>
