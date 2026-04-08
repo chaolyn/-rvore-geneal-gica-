@@ -2,71 +2,72 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Árvore Genealógica</title>
+    <title>Árvore Genealógica Profissional</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="page-a4">
-        <header class="header-impressao">
-            <h1>Árvore Genealógica</h1>
+        <header>
+            <h1>Genealogia da Família</h1>
         </header>
 
-        <div class="tree-container">
-            <div class="tree">
-                <ul>
-                    <li>
-                        <div class="person root-node">
-                            <strong>Wendell</strong><br>&<br><strong>Irmão</strong>
-                        </div>
-                        
-                        <ul>
-                            <li>
-                                <div class="person paternal">Nome do Pai</div>
-                                
-                                <ul>
-                                    <li>
-                                        <div class="person paternal">Avô Paterno</div>
-                                        <ul>
-                                            <li><div class="person paternal">Bisavô</div></li>
-                                            <li><div class="person paternal">Bisavó</div></li>
-                                        </ul>
-                                    </li>
-                                    <li>
-                                        <div class="person paternal">Avó Paterna</div>
-                                        <ul>
-                                            <li><div class="person paternal">Bisavô</div></li>
-                                            <li><div class="person paternal">Bisavó</div></li>
-                                        </ul>
-                                    </li>
-                                </ul>
-                            </li>
+        <div class="tree">
+            <ul>
+                <li>
+                    <div class="person root-node">Wendell & Irmão</div>
+                    
+                    <ul>
+                        <li>
+                            <div class="person paternal">Pai</div>
+                            <ul>
+                                <li>
+                                    <div class="person paternal sibling">Tio Paterno</div>
+                                    <ul>
+                                        <li><div class="person paternal cousin">Primo (Paterno)</div></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <div class="person paternal ancestor">Avô Paterno</div>
+                                    <ul>
+                                        <li><div class="person paternal">Bisavô</div></li>
+                                        <li><div class="person paternal">Bisavó</div></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <div class="person paternal ancestor">Avó Paterna</div>
+                                </li>
+                                <li>
+                                    <div class="person paternal sibling">Tia Paterna</div>
+                                </li>
+                            </ul>
+                        </li>
 
-                            <li>
-                                <div class="person maternal">Nome da Mãe</div>
-                                
-                                <ul>
-                                    <li>
-                                        <div class="person maternal">Avô Materno</div>
-                                        <ul>
-                                            <li><div class="person maternal">Bisavô</div></li>
-                                            <li><div class="person maternal">Bisavó</div></li>
-                                        </ul>
-                                    </li>
-                                    <li>
-                                        <div class="person maternal">Avó Materna</div>
-                                        <ul>
-                                            <li><div class="person maternal">Bisavô</div></li>
-                                            <li><div class="person maternal">Bisavó</div></li>
-                                        </ul>
-                                    </li>
-                                </ul>
-                            </li>
-                        </ul>
-                    </li>
-                </ul>
-            </div>
+                        <li>
+                            <div class="person maternal">Mãe</div>
+                            <ul>
+                                <li>
+                                    <div class="person maternal sibling">Tia Materna</div>
+                                    <ul>
+                                        <li><div class="person maternal cousin">Primo (Materno)</div></li>
+                                        <li><div class="person maternal cousin">Prima (Materna)</div></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <div class="person maternal ancestor">Avô Materno</div>
+                                    <ul>
+                                        <li><div class="person maternal">Bisavô</div></li>
+                                        <li><div class="person maternal">Bisavó</div></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <div class="person maternal ancestor">Avó Materna</div>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
         </div>
     </div>
 
